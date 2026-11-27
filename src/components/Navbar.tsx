@@ -92,7 +92,7 @@ export const Navbar: React.FC = () => {
 
           {/* Resume Button */}
           <a
-            href="/resume/Nithin_Resume.pdf"
+            href={PORTFOLIO_DATA.hero.resumeUrl}
             download="Nithin_Gowda_MS_Resume.pdf"
             className="nav-link-btn"
           >
@@ -160,7 +160,7 @@ export const Navbar: React.FC = () => {
             </div>
 
             <a
-              href="/resume/Nithin_Resume.pdf"
+              href={PORTFOLIO_DATA.hero.resumeUrl}
               download="Nithin_Gowda_MS_Resume.pdf"
               className="uiverse-btn w-full text-center py-2 bg-[#FFE500]"
             >

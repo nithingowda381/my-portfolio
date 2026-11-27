@@ -43,6 +43,9 @@ export interface Certification {
   date?: string;
 }
 
+const BASE_URL = import.meta.env.BASE_URL || "/";
+const getAssetUrl = (p: string) => `${BASE_URL.replace(/\/$/, "")}/${p.replace(/^\//, "")}`;
+
 export const PORTFOLIO_DATA = {
   hero: {
     name: "NITHIN GOWDA M S",
@@ -56,8 +59,8 @@ export const PORTFOLIO_DATA = {
     linkedin: "https://linkedin.com/in/nithingowdru",
     github: "https://github.com/nithingowda381",
     portfolioUrl: "https://nithingowda-portfolio.vercel.app/",
-    resumeUrl: "/resume/Nithin_Resume.pdf",
-    photo: "/images/nithin-photo.jpg",
+    resumeUrl: getAssetUrl("resume/Nithin_Resume.pdf"),
+    photo: getAssetUrl("images/nithin-photo.jpg"),
   },
 
   experiences: [
@@ -260,7 +263,7 @@ export const PORTFOLIO_DATA = {
       tag: "GOOGLE",
       headline: "Generative AI Systems",
       description: "Generative AI architectures, prompt engineering pipelines, foundation models, and responsible AI deployment frameworks.",
-      image: "/images/Google Ai Essentials.png",
+      image: getAssetUrl("images/Google Ai Essentials.png"),
       date: "Aug 2024"
     },
     {
@@ -271,7 +274,7 @@ export const PORTFOLIO_DATA = {
       tag: "VTU",
       headline: "Top Tier Honors Distinction",
       description: "Homography, optical flow, stereo vision, feature extraction (SIFT/SURF), and edge filtering algorithms.",
-      image: "/images/Compputer Visiom.jpg",
+      image: getAssetUrl("images/Compputer Visiom.jpg"),
       date: "Jan 2026"
     },
     {
@@ -282,7 +285,7 @@ export const PORTFOLIO_DATA = {
       tag: "INTEL",
       headline: "AI Architecture & Awareness",
       description: "Artificial intelligence principles, neural networks, and cognitive modeling for real-world solutions.",
-      image: "/images/Al for All.png"
+      image: getAssetUrl("images/Al for All.png")
     },
     {
       id: "cert-iitm-ai-search",
@@ -292,7 +295,7 @@ export const PORTFOLIO_DATA = {
       tag: "IIT MADRAS",
       headline: "Heuristic Search & Problem Formulation",
       description: "Heuristic search theory including A*, IDA*, alpha-beta pruning for games, genetic algorithms, and constraint satisfaction problems.",
-      image: "/images/Artificial Intelligence Search Methods For Problem Solving, IIT Madras.png",
+      image: getAssetUrl("images/Artificial Intelligence Search Methods For Problem Solving, IIT Madras.png"),
       date: "Apr 2026"
     },
     {
@@ -303,7 +306,7 @@ export const PORTFOLIO_DATA = {
       tag: "IISC BENGALURU",
       headline: "Neural Vision Architectures",
       description: "Convolutional Neural Networks, ResNets, autoencoders, semantic segmentation, and object detection algorithms.",
-      image: "/images/Deep Learning for Computer Vision.png",
+      image: getAssetUrl("images/Deep Learning for Computer Vision.png"),
       date: "Mar 2026"
     },
     {
@@ -314,7 +317,7 @@ export const PORTFOLIO_DATA = {
       tag: "VTU",
       headline: "Supervised & Unsupervised Algorithms",
       description: "Supervised and unsupervised learning, regression analysis, decision trees, support vector machines, and ensemble methods.",
-      image: "/images/Introduction to machine learning-VTU.png",
+      image: getAssetUrl("images/Introduction to machine learning-VTU.png"),
       date: "May 2026"
     },
     {
@@ -325,7 +328,7 @@ export const PORTFOLIO_DATA = {
       tag: "IIT MADRAS",
       headline: "Scientific Computation",
       description: "Numerical computing with NumPy, Pandas data structures, scientific plotting, statistical hypothesis testing, and regression analysis.",
-      image: "/images/Python for Data Science.png",
+      image: getAssetUrl("images/Python for Data Science.png"),
       date: "May 2026"
     },
     {
@@ -336,7 +339,7 @@ export const PORTFOLIO_DATA = {
       tag: "IIT MADRAS",
       headline: "Markov Decision Processes",
       description: "Markov Decision Processes (MDPs), Bellman equations, dynamic programming, Monte Carlo methods, Q-learning, and SARSA policy iteration.",
-      image: "/images/Reinforcement Learning.jpg",
+      image: getAssetUrl("images/Reinforcement Learning.jpg"),
       date: "Jan 2026"
     },
     {
@@ -347,7 +350,7 @@ export const PORTFOLIO_DATA = {
       tag: "IBM",
       headline: "Exploratory Analytics",
       description: "Exploratory Data Analysis (EDA), model development, polynomial regression, pipeline construction, and grid search hyperparameter tuning.",
-      image: "/images/data Analysis With Python by Cognitive Class.jpeg",
+      image: getAssetUrl("images/data Analysis With Python by Cognitive Class.jpeg"),
       date: "Jan 2024"
     },
     {
@@ -358,7 +361,7 @@ export const PORTFOLIO_DATA = {
       tag: "VTU",
       headline: "ETL & Analytics Pipelines",
       description: "Statistical computation, dataset wrangling, ETL pipelines, and business intelligence dashboards with Python and Seaborn.",
-      image: "/images/Data Analytics with Python.png",
+      image: getAssetUrl("images/Data Analytics with Python.png"),
       date: "Aug 2025"
     },
     {
@@ -369,7 +372,7 @@ export const PORTFOLIO_DATA = {
       tag: "IIT BOMBAY",
       headline: "Educational Mining",
       description: "Educational data mining, learner analytics models, diagnostic visual dashboards, and student behavioral clustering.",
-      image: "/images/Learning Analytics Tools.png",
+      image: getAssetUrl("images/Learning Analytics Tools.png"),
       date: "Apr 2026"
     },
     {
@@ -380,7 +383,7 @@ export const PORTFOLIO_DATA = {
       tag: "CISCO",
       headline: "Core Syntax & Algorithmic Patterns",
       description: "Core algorithms, data structures (lists, tuples, dicts), procedural modules, exception architecture, and file I/O operations.",
-      image: "/images/Python Essentials 1.png"
+      image: getAssetUrl("images/Python Essentials 1.png")
     },
     {
       id: "cert-hackerrank-py",
@@ -390,7 +393,7 @@ export const PORTFOLIO_DATA = {
       tag: "HACKERRANK",
       headline: "Algorithmic Verification",
       description: "Validated algorithmic capability in Python, including strings, lists, mathematical simulations, control flow, and computational efficiency.",
-      image: "/images/Python basics hackerank.jpg"
+      image: getAssetUrl("images/Python basics hackerank.jpg")
     },
     {
       id: "cert-udemy-c",
@@ -400,7 +403,7 @@ export const PORTFOLIO_DATA = {
       tag: "UDEMY",
       headline: "Low-Level Memory Architecture",
       description: "Mastery of pointers, memory allocation (malloc/free), structs, recursion, and low-level algorithmic logic.",
-      image: "/images/C Programming basics to Advanance Level.jpg"
+      image: getAssetUrl("images/C Programming basics to Advanance Level.jpg")
     },
     {
       id: "cert-udemy-angular",
@@ -410,7 +413,7 @@ export const PORTFOLIO_DATA = {
       tag: "UDEMY",
       headline: "Component Frameworks",
       description: "Component architecture, TypeScript fundamentals, reactive forms, dependency injection, and REST API consumption.",
-      image: "/images/Angular for beginners from Basics to Advance.jpg"
+      image: getAssetUrl("images/Angular for beginners from Basics to Advance.jpg")
     },
     {
       id: "cert-udemy-iot",
@@ -420,7 +423,7 @@ export const PORTFOLIO_DATA = {
       tag: "UDEMY",
       headline: "Sensor Telemetry & Controller Architecture",
       description: "Sensor circuit architecture, microcontroller programming (Arduino & ESP32), MQTT broker protocols, and cloud sensor telemetry.",
-      image: "/images/Internet of Things (iot).jpg"
+      image: getAssetUrl("images/Internet of Things (iot).jpg")
     }
   ] as Certification[]
 };
