@@ -9,8 +9,9 @@
   --font-color-sub: #555555;
   --bg-color: #ffffff;
   --main-color: #121212;
-  --font-DelaGothicOne: 'Dela Gothic One', cursive, sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
   --font-SpaceMono: 'Space Mono', monospace;
+  --font-sans: 'Inter', sans-serif;
 }
 
 html {

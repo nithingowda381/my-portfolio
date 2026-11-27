@@ -17,9 +17,9 @@ export default {
         neoPurple: '#7B61FF',
       },
       fontFamily: {
-        heading: ['"Dela Gothic One"', 'cursive', 'sans-serif'],
+        heading: ['"Space Grotesk"', 'sans-serif'],
         mono: ['"Space Mono"', 'monospace'],
-        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        sans: ['"Inter"', 'sans-serif'],
       },
       boxShadow: {
         'neo': '4px 4px 0px #121212',
