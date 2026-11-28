@@ -8,9 +8,23 @@ import { CredentialsSection } from './components/CredentialsSection';
 import { ContactSection } from './components/ContactSection';
 import { LoadingScreen } from './components/LoadingScreen';
 import { ScrollToTop } from './components/ScrollToTop';
+import { NotFoundPage } from './components/NotFoundPage';
 
 export const App: React.FC = () => {
   const [loading, setLoading] = useState(true);
+
+  // Check for 404 route
+  const basePath = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+  const currentPath = window.location.pathname.replace(/\/$/, '');
+  const is404 =
+    currentPath !== '' &&
+    currentPath !== basePath &&
+    currentPath !== '/index.html' &&
+    currentPath !== `${basePath}/index.html`;
+
+  if (is404) {
+    return <NotFoundPage />;
+  }
 
   useEffect(() => {
     if (loading) return;
