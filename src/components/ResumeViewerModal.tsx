@@ -5,12 +5,14 @@ interface ResumeViewerModalProps {
   isOpen: boolean;
   onClose: () => void;
   resumeUrl: string;
+  previewUrl?: string;
 }
 
 export const ResumeViewerModal: React.FC<ResumeViewerModalProps> = ({
   isOpen,
   onClose,
-  resumeUrl
+  resumeUrl,
+  previewUrl
 }) => {
   const [mounted, setMounted] = useState(false);
 
@@ -46,7 +48,7 @@ export const ResumeViewerModal: React.FC<ResumeViewerModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-5xl h-[92vh] sm:h-[88vh] bg-[#FFFFFF] border-3 border-[#121212] shadow-[8px_8px_0px_#121212] rounded-[6px] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+        className="w-full max-w-4xl h-[92vh] sm:h-[90vh] bg-[#FFFFFF] border-3 border-[#121212] shadow-[8px_8px_0px_#121212] rounded-[6px] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header Bar matching Neo-Brutalist design */}
@@ -78,24 +80,14 @@ export const ResumeViewerModal: React.FC<ResumeViewerModalProps> = ({
           </div>
         </div>
 
-        {/* Modal Viewer Body */}
-        <div className="flex-1 w-full bg-[#E5E5E0] relative flex flex-col overflow-hidden">
-          <iframe
-            src={`${resumeUrl}#toolbar=1&navpanes=0`}
-            title="Resume Preview"
-            className="w-full h-full flex-1 border-0"
-          />
-
-          {/* Mobile Fallback Strip */}
-          <div className="sm:hidden bg-[#FFFFFF] border-t-2 border-[#121212] p-2 text-center font-mono text-[11px] text-[#555] shrink-0">
-            PDF preview not loading?{' '}
-            <a
-              href={resumeUrl}
-              download="Nithin_Gowda_MS_Resume.pdf"
-              className="text-[#2d8cf0] font-bold underline"
-            >
-              Download direct PDF
-            </a>
+        {/* Modal Viewer Body - Clean document rendering without browser toolbars */}
+        <div className="flex-1 w-full bg-[#E5E5E0] relative overflow-y-auto p-3 sm:p-6 flex justify-center">
+          <div className="bg-white border-2 border-[#121212] shadow-[4px_4px_0px_#121212] sm:shadow-[6px_6px_0px_#121212] w-full max-w-2xl h-fit">
+            <img
+              src={previewUrl || resumeUrl}
+              alt="Nithin Gowda M S - Resume"
+              className="w-full h-auto block select-none"
+            />
           </div>
         </div>
       </div>

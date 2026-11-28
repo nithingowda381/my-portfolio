@@ -60,6 +60,7 @@ export const PORTFOLIO_DATA = {
     github: "https://github.com/nithingowda381",
     portfolioUrl: "https://nithingowda-portfolio.vercel.app/",
     resumeUrl: getAssetUrl("resume/Nithin_Resume.pdf"),
+    resumePreviewUrl: getAssetUrl("resume/resume-preview.png"),
     photo: getAssetUrl("images/nithin-photo.jpg"),
   },
 

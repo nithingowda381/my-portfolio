@@ -179,6 +179,7 @@ export const Navbar: React.FC = () => {
           isOpen={isResumeOpen}
           onClose={() => setIsResumeOpen(false)}
           resumeUrl={PORTFOLIO_DATA.hero.resumeUrl}
+          previewUrl={PORTFOLIO_DATA.hero.resumePreviewUrl}
         />
       </div>
     </header>
