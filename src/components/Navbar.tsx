@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { PORTFOLIO_DATA } from '../data/portfolio';
+import { ResumeViewerModal } from './ResumeViewerModal';
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#F4F4F0]/95 backdrop-blur-md border-b-2 border-[#121212] py-3 sm:py-3.5 shadow-[0_4px_0_#121212]">
@@ -90,14 +92,14 @@ export const Navbar: React.FC = () => {
             </svg>
           </a>
 
-          {/* Resume Button */}
-          <a
-            href={PORTFOLIO_DATA.hero.resumeUrl}
-            download="Nithin_Gowda_MS_Resume.pdf"
-            className="nav-link-btn"
+          {/* Resume Button - Opens Built-in Viewer */}
+          <button
+            type="button"
+            onClick={() => setIsResumeOpen(true)}
+            className="nav-link-btn cursor-pointer"
           >
-            RESUME (PDF)
-          </a>
+            RESUME
+          </button>
 
         </div>
 
@@ -159,16 +161,25 @@ export const Navbar: React.FC = () => {
               </a>
             </div>
 
-            <a
-              href={PORTFOLIO_DATA.hero.resumeUrl}
-              download="Nithin_Gowda_MS_Resume.pdf"
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                setIsResumeOpen(true);
+              }}
               className="uiverse-btn w-full text-center py-2 bg-[#FFE500]"
             >
-              DOWNLOAD RESUME (PDF)
-            </a>
+              RESUME
+            </button>
           </div>
         )}
 
+        {/* Built-in Resume Viewer Modal */}
+        <ResumeViewerModal
+          isOpen={isResumeOpen}
+          onClose={() => setIsResumeOpen(false)}
+          resumeUrl={PORTFOLIO_DATA.hero.resumeUrl}
+        />
       </div>
     </header>
   );

@@ -84,49 +84,26 @@ export const ContactSection: React.FC = () => {
         {/* Form Column (7 cols) */}
         <div className="lg:col-span-7">
           {status === 'success' ? (
-            /* Animated Neo-Brutalist Confirmation Card */
-            <div className="p-6 sm:p-8 bg-[#FFFFFF] border-2 border-[#121212] shadow-[6px_6px_0px_#121212] rounded-[5px] space-y-5 animate-in fade-in zoom-in-95 duration-300">
-              <div className="flex items-center justify-between flex-wrap gap-2">
-                <div className="inline-block bg-[#FFE500] border-2 border-[#121212] shadow-[2px_2px_0px_#121212] px-3 py-1 font-mono text-xs font-bold uppercase tracking-wider">
-                  DISPATCH CONFIRMED // 200 OK
-                </div>
-                <span className="font-mono text-xs font-bold text-[#2d8cf0]">
-                  TRANSMITTED
-                </span>
-              </div>
-
-              <div>
+            /* Clean Animated Confirmation Card */
+            <div className="p-6 sm:p-8 bg-[#FFFFFF] border-2 border-[#121212] shadow-[6px_6px_0px_#121212] rounded-[5px] space-y-4 animate-in fade-in zoom-in-95 duration-300">
+              <div className="space-y-2">
                 <h3 className="font-heading font-black text-2xl sm:text-3xl text-[#121212] uppercase tracking-tight">
-                  Message Dispatched
+                  Message Sent!
                 </h3>
-                <p className="font-sans text-sm text-[#444] mt-2 leading-relaxed">
-                  Thank you for reaching out, <span className="font-bold text-[#121212]">{formData.name}</span>. Your message has been routed directly to Nithin Gowda's inbox.
+                <p className="font-sans text-sm text-[#444] leading-relaxed">
+                  Thank you for reaching out{formData.name ? `, ${formData.name}` : ''}. Your message has been sent directly to Nithin Gowda. I will get back to you shortly.
                 </p>
               </div>
 
-              {/* Telemetry Receipt Box */}
-              <div className="bg-[#F4F4F0] border-2 border-[#121212] shadow-[3px_3px_0px_#121212] p-4 font-mono text-xs space-y-2">
-                <div className="flex justify-between items-baseline">
-                  <span className="text-[#666] font-bold text-[11px] uppercase">RECIPIENT:</span>
-                  <span className="text-[#121212] font-bold">nithingowda381@gmail.com</span>
-                </div>
-                <div className="flex justify-between items-baseline">
-                  <span className="text-[#666] font-bold text-[11px] uppercase">SENDER:</span>
-                  <span className="text-[#121212] font-bold truncate max-w-[240px]">{formData.email}</span>
-                </div>
-                <div className="flex justify-between items-baseline">
-                  <span className="text-[#666] font-bold text-[11px] uppercase">STATUS:</span>
-                  <span className="text-[#10b981] font-bold">DELIVERED TO INBOX QUEUE</span>
-                </div>
+              <div className="pt-2">
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="uiverse-btn w-full py-3 text-sm font-mono font-bold bg-[#FFE500]"
+                >
+                  SEND ANOTHER MESSAGE &rarr;
+                </button>
               </div>
-
-              <button
-                type="button"
-                onClick={handleReset}
-                className="uiverse-btn w-full py-3 text-sm font-mono font-bold bg-[#FFE500]"
-              >
-                SEND ANOTHER MESSAGE &rarr;
-              </button>
             </div>
           ) : (
             /* Active Contact Form */
@@ -212,7 +189,7 @@ export const ContactSection: React.FC = () => {
               download="Nithin_Gowda_MS_Resume.pdf"
               className="uiverse-btn w-full text-center block text-xs py-3"
             >
-              DOWNLOAD PDF RESUME
+              DOWNLOAD RESUME
             </a>
           </div>
 
